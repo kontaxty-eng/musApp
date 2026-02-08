@@ -1,0 +1,128 @@
+@if (show && info) {
+  <div class="modal-overlay" (click)="onClose()">
+    <div class="modal-content language-modal" (click)="$event.stopPropagation()">
+      <h2 mat-dialog-title>
+        {{ 'DASHBOARD.INFOS.LANGUAGES.TITLE' | translate }} - {{ info.title }}
+        <button mat-icon-button class="btn-close" (click)="onClose()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </h2>
+
+
+        <!-- Language Tabs -->
+        @if (languages.length === 0) {
+          <p class="no-languages-message">{{ 'DASHBOARD.LANGUAGES.NO_LANGUAGES' | translate }}</p>
+        } @else {
+          <mat-tab-group (selectedIndexChange)="onTabChange($event)">
+            @for (lang of languages; track lang.id; let i = $index) {
+              <mat-tab>
+                <ng-template mat-tab-label>
+                  {{ lang.name }} ({{ lang.code.toUpperCase() }})
+                  @if (hasLanguage(lang.id)) {
+                    <mat-icon class="tab-indicator">check_circle</mat-icon>
+                  }
+                </ng-template>
+                
+                <!-- Tab Content -->
+                @if (hasLanguage(lang.id)) {
+                  @for (translation of info.languages; track translation.id) {
+                    @if (translation.languageId === lang.id) {
+                      <mat-card class="translation-view">
+                        <mat-card-header>
+                          <mat-card-title>{{ translation.language.name }} {{ 'DASHBOARD.INFOS.LANGUAGES.TRANSLATION' | translate }}</mat-card-title>
+                          <div class="translation-actions">
+                            <button mat-icon-button color="primary" (click)="onEditTranslation(translation)" class="btn-edit-translation">
+                              <mat-icon>edit</mat-icon>
+                            </button>
+                            <button mat-icon-button color="warn" (click)="onDeleteTranslation(translation)" class="btn-delete-translation">
+                              <mat-icon>delete</mat-icon>
+                            </button>
+                          </div>
+                        </mat-card-header>
+                        <mat-card-content>
+                          <div class="translation-field">
+                            <strong>{{ 'DASHBOARD.INFOS.FORM.TITLE_LABEL' | translate }}:</strong>
+                            <p>{{ translation.title }}</p>
+                          </div>
+                          <div class="translation-field">
+                            <strong>{{ 'DASHBOARD.INFOS.FORM.CONTENT_LABEL' | translate }}:</strong>
+                            <p>{{ translation.content }}</p>
+                          </div>
+                        </mat-card-content>
+                      </mat-card>
+                    }
+                  }
+                } @else if (languageForm.value.languageId !== lang.id) {
+                  <div class="no-translation">
+                    <p>{{ 'DASHBOARD.INFOS.LANGUAGES.NO_TRANSLATION' | translate }}</p>
+                    <button mat-raised-button color="primary" (click)="onAddTranslation(lang.id)" class="btn-add-translation">
+                      {{ 'DASHBOARD.INFOS.LANGUAGES.ADD_TRANSLATION' | translate }}
+                    </button>
+                  </div>
+                }
+
+                <!-- Translation Form -->
+                @if (languageForm.value.languageId === lang.id) {
+                  <div class="translation-form">
+                    <h3>{{ (editingTranslation ? 'DASHBOARD.INFOS.LANGUAGES.EDIT_TRANSLATION' : 'DASHBOARD.INFOS.LANGUAGES.NEW_TRANSLATION') | translate }}</h3>
+                    <form [formGroup]="languageForm" (ngSubmit)="onSubmit($event)">
+                      <input type="hidden" formControlName="languageId" />
+                    
+                      <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>{{ 'DASHBOARD.INFOS.FORM.TITLE_LABEL' | translate }}</mat-label>
+                        <input matInput
+                          type="text"
+                          id="lang-title"
+                          formControlName="title"
+                          [placeholder]="'DASHBOARD.INFOS.FORM.TITLE_PLACEHOLDER' | translate"
+                        />
+                        @if (langTitle?.invalid && langTitle?.touched) {
+                          <mat-error>
+                            @if (langTitle?.errors?.['required']) {
+                              <span>{{ 'DASHBOARD.INFOS.FORM.ERRORS.TITLE_REQUIRED' | translate }}</span>
+                            }
+                            @if (langTitle?.errors?.['maxlength']) {
+                              <span>{{ 'DASHBOARD.INFOS.FORM.ERRORS.TITLE_MAX_LENGTH' | translate }}</span>
+                            }
+                          </mat-error>
+                        }
+                      </mat-form-field>
+
+                      <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>{{ 'DASHBOARD.INFOS.FORM.CONTENT_LABEL' | translate }}</mat-label>
+                        <textarea matInput
+                          id="lang-content"
+                          formControlName="content"
+                          rows="8"
+                          [placeholder]="'DASHBOARD.INFOS.FORM.CONTENT_PLACEHOLDER' | translate"
+                        ></textarea>
+                        @if (langContent?.invalid && langContent?.touched) {
+                          <mat-error>
+                            @if (langContent?.errors?.['required']) {
+                              <span>{{ 'DASHBOARD.INFOS.FORM.ERRORS.CONTENT_REQUIRED' | translate }}</span>
+                            }
+                            @if (langContent?.errors?.['maxlength']) {
+                              <span>{{ 'DASHBOARD.INFOS.FORM.ERRORS.CONTENT_MAX_LENGTH' | translate }}</span>
+                            }
+                          </mat-error>
+                        }
+                      </mat-form-field>
+
+                      <mat-dialog-actions>
+                        <button mat-button (click)="onCancelTranslation()" [disabled]="submitting" class="btn-secondary">
+                          {{ 'DASHBOARD.INFOS.FORM.CANCEL' | translate }}
+                        </button>
+                        <button mat-raised-button color="primary" type="submit" [disabled]="submitting || languageForm.invalid" class="btn-primary">
+                          {{ (submitting ? 'DASHBOARD.INFOS.FORM.SAVING' : 'DASHBOARD.INFOS.LANGUAGES.SAVE') | translate }}
+                        </button>
+                      </mat-dialog-actions>
+                    </form>
+                  </div>
+                }
+              </mat-tab>
+            }
+          </mat-tab-group>
+        }
+    </div>
+  </div>
+}

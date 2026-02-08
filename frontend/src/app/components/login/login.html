@@ -1,0 +1,78 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>{{ 'AUTH.LOGIN.TITLE' | translate }}</h2>
+    <p class="subtitle">{{ 'AUTH.LOGIN.SUBTITLE' | translate }}</p>
+
+    @if (errorMessage()) {
+      <div class="alert alert-error">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    @if (showResendVerification()) {
+      <div class="alert alert-warning">
+        <p>{{ 'AUTH.LOGIN.EMAIL_NOT_VERIFIED' | translate }}</p>
+        <button type="button" class="btn-link" (click)="resendVerification()">
+          {{ 'AUTH.LOGIN.RESEND_LINK' | translate }}
+        </button>
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="email">{{ 'AUTH.LOGIN.EMAIL' | translate }}</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          [placeholder]="'AUTH.LOGIN.EMAIL_PLACEHOLDER' | translate"
+          [class.error]="email?.invalid && email?.touched"
+        />
+        @if (email?.invalid && email?.touched) {
+          <div class="error-message">
+            @if (email?.errors?.['required']) {
+              <span>{{ 'AUTH.LOGIN.ERRORS.EMAIL_REQUIRED' | translate }}</span>
+            }
+            @if (email?.errors?.['email']) {
+              <span>{{ 'AUTH.LOGIN.ERRORS.EMAIL_INVALID' | translate }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">{{ 'AUTH.LOGIN.PASSWORD' | translate }}</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          [placeholder]="'AUTH.LOGIN.PASSWORD_PLACEHOLDER' | translate"
+          [class.error]="password?.invalid && password?.touched"
+        />
+        @if (password?.invalid && password?.touched) {
+          <div class="error-message">
+            @if (password?.errors?.['required']) {
+              <span>{{ 'AUTH.LOGIN.ERRORS.PASSWORD_REQUIRED' | translate }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="loading() || loginForm.invalid"
+      >
+        @if (!loading()) {
+          <span>{{ 'AUTH.LOGIN.SUBMIT' | translate }}</span>
+        } @else {
+          <span>{{ 'AUTH.LOGIN.SUBMITTING' | translate }}</span>
+        }
+      </button>
+    </form>
+
+    <p class="register-link">
+      {{ 'AUTH.LOGIN.NO_ACCOUNT' | translate }} <a routerLink="/register">{{ 'AUTH.LOGIN.CREATE_ACCOUNT' | translate }}</a>
+    </p>
+  </div>
+</div>

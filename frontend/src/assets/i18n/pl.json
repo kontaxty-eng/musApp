@@ -1,0 +1,203 @@
+{
+  "APP": {
+    "TITLE": "MusApp"
+  },
+  "LANGUAGE": {
+    "LABEL": "Język",
+    "ENGLISH": "English",
+    "POLISH": "Polski",
+    "GERMAN": "Deutsch"
+  },
+  "AUTH": {
+    "LOGIN": {
+      "TITLE": "Witaj ponownie",
+      "SUBTITLE": "Zaloguj się do swojego konta",
+      "EMAIL": "Adres e-mail",
+      "EMAIL_PLACEHOLDER": "jan@przyklad.pl",
+      "PASSWORD": "Hasło",
+      "PASSWORD_PLACEHOLDER": "••••••••",
+      "SUBMIT": "Zaloguj się",
+      "SUBMITTING": "Logowanie...",
+      "NO_ACCOUNT": "Nie masz konta?",
+      "CREATE_ACCOUNT": "Utwórz je",
+      "RESEND_LINK": "Kliknij tutaj, aby ponownie wysłać email weryfikacyjny",
+      "RESEND_SUCCESS": "Email weryfikacyjny został wysłany pomyślnie",
+      "EMAIL_NOT_VERIFIED": "Twój email nie został jeszcze zweryfikowany.",
+      "ERRORS": {
+        "EMAIL_REQUIRED": "Email jest wymagany",
+        "EMAIL_INVALID": "Wprowadź prawidłowy adres email",
+        "PASSWORD_REQUIRED": "Hasło jest wymagane",
+        "LOGIN_FAILED": "Logowanie nie powiodło się. Spróbuj ponownie.",
+        "RESEND_FAILED": "Nie udało się ponownie wysłać emaila weryfikacyjnego."
+      }
+    },
+    "REGISTER": {
+      "TITLE": "Utwórz konto",
+      "SUBTITLE": "Dołącz do MusApp już dziś",
+      "NAME": "Pełna nazwa",
+      "NAME_PLACEHOLDER": "Jan Kowalski",
+      "EMAIL": "Adres e-mail",
+      "EMAIL_PLACEHOLDER": "jan@przyklad.pl",
+      "PASSWORD": "Hasło",
+      "PASSWORD_PLACEHOLDER": "••••••••",
+      "CONFIRM_PASSWORD": "Potwierdź hasło",
+      "CONFIRM_PASSWORD_PLACEHOLDER": "••••••••",
+      "SUBMIT": "Utwórz konto",
+      "SUBMITTING": "Tworzenie konta...",
+      "HAVE_ACCOUNT": "Masz już konto?",
+      "SIGN_IN": "Zaloguj się",
+      "ERRORS": {
+        "NAME_REQUIRED": "Nazwa jest wymagana",
+        "NAME_MIN_LENGTH": "Nazwa musi mieć co najmniej 2 znaki",
+        "EMAIL_REQUIRED": "E-mail jest wymagany",
+        "EMAIL_INVALID": "Podaj prawidłowy adres e-mail",
+        "PASSWORD_REQUIRED": "Hasło jest wymagane",
+        "PASSWORD_MIN_LENGTH": "Hasło musi mieć co najmniej 8 znaków",
+        "PASSWORD_PATTERN": "Hasło musi zawierać wielkie litery, małe litery, cyfry i znaki specjalne",
+        "PASSWORD_MISMATCH": "Hasła nie są zgodne",
+        "REGISTRATION_FAILED": "Rejestracja nie powiodła się. Spróbuj ponownie."
+      }
+    },
+    "VERIFY_EMAIL": {
+      "VERIFYING": "Weryfikacja e-maila...",
+      "PLEASE_WAIT": "Proszę czekać, weryfikujemy Twoje konto.",
+      "SUCCESS_TITLE": "Email zweryfikowany!",
+      "REDIRECTING": "Przekierowywanie do strony logowania...",
+      "GO_TO_LOGIN": "Przejdź do logowania",
+      "FAILED_TITLE": "Weryfikacja nie powiodła się",
+      "REGISTER_AGAIN": "Zarejestruj się ponownie",
+      "TRY_LOGIN": "Spróbuj się zalogować",
+      "INVALID_LINK": "Nieprawidłowy link weryfikacyjny",
+      "VERIFICATION_FAILED": "Weryfikacja nie powiodła się. Spróbuj ponownie."
+    }
+  },
+  "DASHBOARD": {
+    "TITLE": "Panel",
+    "LOGOUT": "Wyloguj",
+    "LOGGING_OUT": "Wylogowywanie...",
+    "WELCOME": "Witaj, {{name}}!",
+    "USER_INFO": {
+      "EMAIL": "E-mail:",
+      "USER_ID": "ID użytkownika:",
+      "VERIFIED": "Zweryfikowany:",
+      "VERIFIED_YES": "✓ Zweryfikowany",
+      "VERIFIED_NO": "✗ Niezweryfikowany",
+      "EDIT_PROFILE": "Edytuj profil",
+      "DELETE_ACCOUNT": "Usuń konto"
+    },
+    "PROFILE_EDIT": {
+      "TITLE": "Edytuj profil",
+      "NAME_LABEL": "Imię",
+      "NAME_PLACEHOLDER": "Wprowadź swoje imię",
+      "EMAIL_LABEL": "Email",
+      "EMAIL_PLACEHOLDER": "Wprowadź swój email",
+      "PASSWORD_LABEL": "Nowe hasło (opcjonalnie)",
+      "PASSWORD_PLACEHOLDER": "Zostaw puste, aby zachować obecne",
+      "CANCEL": "Anuluj",
+      "SAVE": "Zapisz zmiany",
+      "SAVING": "Zapisywanie...",
+      "SUCCESS": "Profil został zaktualizowany!",
+      "ERRORS": {
+        "NAME_REQUIRED": "Imię jest wymagane",
+        "NAME_MIN_LENGTH": "Imię musi mieć co najmniej 2 znaki",
+        "EMAIL_REQUIRED": "Email jest wymagany",
+        "EMAIL_INVALID": "Proszę podać prawidłowy adres email",
+        "PASSWORD_MIN_LENGTH": "Hasło musi mieć co najmniej 8 znaków",
+        "UPDATE_FAILED": "Nie udało się zaktualizować profilu. Spróbuj ponownie."
+      }
+    },
+    "DELETE_ACCOUNT": {
+      "CONFIRM_TITLE": "Usuń konto",
+      "CONFIRM_MESSAGE": "Czy na pewno chcesz usunąć swoje konto? Tej operacji nie można cofnąć.",
+      "CONFIRM_WARNING": "Wszystkie Twoje dane zostaną trwale usunięte.",
+      "CONFIRM_BUTTON": "Tak, usuń moje konto",
+      "CANCEL_BUTTON": "Anuluj",
+      "DELETING": "Usuwanie...",
+      "SUCCESS": "Konto zostało usunięte",
+      "FAILED": "Nie udało się usunąć konta. Spróbuj ponownie."
+    },
+    "INFOS": {
+      "TITLE": "📝 Moje informacje",
+      "ADD_NEW": "+ Dodaj nową informację",
+      "ADD_TITLE": "Dodaj nową informację",
+      "EDIT_TITLE": "Edytuj informację",
+      "FORM": {
+        "ADD_TITLE": "Dodaj nową informację",
+        "EDIT_TITLE": "Edytuj informację",
+        "TITLE_LABEL": "Tytuł",
+        "TITLE_PLACEHOLDER": "Wprowadź tytuł",
+        "CONTENT_LABEL": "Treść",
+        "CONTENT_PLACEHOLDER": "Wprowadź treść",
+        "CANCEL": "Anuluj",
+        "SUBMIT": "Zapisz",
+        "SUBMITTING": "Zapisywanie...",
+        "CREATE": "Utwórz",
+        "UPDATE": "Aktualizuj",
+        "SAVING": "Zapisywanie...",
+        "ERRORS": {
+          "TITLE_REQUIRED": "Tytuł jest wymagany",
+          "TITLE_MAX_LENGTH": "Tytuł musi być krótszy niż 200 znaków",
+          "CONTENT_REQUIRED": "Treść jest wymagana",
+          "CONTENT_MAX_LENGTH": "Treść musi być krótsza niż 5000 znaków"
+        }
+      },
+      "LIST": {
+        "CREATED": "Utworzono:",
+        "UPDATED": "Zaktualizowano:",
+        "EDIT": "Edytuj",
+        "DELETE": "Usuń",
+        "EMPTY": "📭 Brak informacji. Kliknij \"Dodaj nową informację\", aby utworzyć pierwszą!",
+        "LOADING": "Ładowanie informacji...",
+        "DELETE_CONFIRM": "Czy na pewno chcesz usunąć \"{{title}}\"?",
+        "DELETE_FAILED": "Nie udało się usunąć informacji. Spróbuj ponownie.",
+        "SAVE_FAILED": "Nie udało się zapisać informacji. Spróbuj ponownie."
+      },
+      "LANGUAGES": {
+        "TITLE": "Zarządzaj tłumaczeniami",
+        "MANAGE": "Zarządzaj tłumaczeniami",
+        "TRANSLATION": "Tłumaczenie",
+        "NO_TRANSLATION": "Brak tłumaczenia dla tego języka.",
+        "ADD_TRANSLATION": "+ Dodaj tłumaczenie",
+        "NEW_TRANSLATION": "Nowe tłumaczenie",
+        "EDIT_TRANSLATION": "Edytuj tłumaczenie",
+        "EDIT": "Edytuj",
+        "DELETE": "Usuń",
+        "SAVE": "Zapisz tłumaczenie"
+      }
+    },
+    "LANGUAGES": {
+      "MANAGE_TITLE": "Zarządzaj językami",
+      "YOUR_LANGUAGES": "Twoje języki",
+      "NO_LANGUAGES": "Brak dostępnych języków. Dodaj przynajmniej jeden język.",
+      "NO_LANGUAGES_YET": "Nie utworzyłeś jeszcze żadnych języków.",
+      "ADD_LANGUAGE": "Dodaj język",
+      "EDIT_LANGUAGE": "Edytuj język",
+      "CODE_LABEL": "Kod języka",
+      "NAME_LABEL": "Nazwa języka",
+      "CODE_PLACEHOLDER": "np. en, pl, fr (2-10 małych liter)",
+      "NAME_PLACEHOLDER": "np. English, Polski, Français",
+      "CREATE": "Utwórz język",
+      "SAVE": "Zapisz zmiany",
+      "EDIT": "Edytuj",
+      "DELETE": "Usuń",
+      "CANCEL": "Anuluj",
+      "ERRORS": {
+        "CODE_REQUIRED": "Kod języka jest wymagany",
+        "CODE_PATTERN": "Kod może zawierać tylko małe litery (a-z)",
+        "CODE_LENGTH": "Kod musi mieć od 2 do 10 znaków",
+        "NAME_REQUIRED": "Nazwa języka jest wymagana",
+        "NAME_MAX_LENGTH": "Nazwa nie może przekraczać 100 znaków"
+      }
+    },
+    "JWT_INFO": {
+      "TITLE": "🔐 Uwierzytelnianie JWT aktywne",
+      "DESCRIPTION": "Twoja sesja jest chroniona tokenami JWT:",
+      "ACCESS_TOKEN": "Token dostępu:",
+      "ACCESS_TOKEN_VALIDITY": "Ważny przez 15 minut",
+      "REFRESH_TOKEN": "Token odświeżania:",
+      "REFRESH_TOKEN_VALIDITY": "Ważny przez 7 dni",
+      "AUTO_REFRESH": "Tokeny odświeżają się automatycznie w razie potrzeby",
+      "PRODUCTION_NOTE": "W produkcji zalecane jest bezpieczne przechowywanie HTTP-only"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+@if (show) {
+  <div class="modal-overlay" (click)="onClose()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2 mat-dialog-title>
+        {{ (editingInfo ? 'DASHBOARD.INFOS.FORM.EDIT_TITLE' : 'DASHBOARD.INFOS.FORM.ADD_TITLE') | translate }}
+        <button mat-icon-button class="btn-close" (click)="onClose()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </h2>
+      <mat-dialog-content>
+        <form [formGroup]="infoForm" (ngSubmit)="onSubmit($event)">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'DASHBOARD.INFOS.FORM.TITLE_LABEL' | translate }}</mat-label>
+            <input matInput
+              type="text"
+              id="info-title"
+              formControlName="title"
+              [placeholder]="'DASHBOARD.INFOS.FORM.TITLE_PLACEHOLDER' | translate"
+            />
+            @if (title?.invalid && title?.touched) {
+              <mat-error>
+                @if (title?.errors?.['required']) {
+                  <span>{{ 'DASHBOARD.INFOS.FORM.ERRORS.TITLE_REQUIRED' | translate }}</span>
+                }
+                @if (title?.errors?.['maxlength']) {
+                  <span>{{ 'DASHBOARD.INFOS.FORM.ERRORS.TITLE_MAX_LENGTH' | translate }}</span>
+                }
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'DASHBOARD.INFOS.FORM.CONTENT_LABEL' | translate }}</mat-label>
+            <textarea matInput
+              id="info-content"
+              formControlName="content"
+              rows="8"
+              [placeholder]="'DASHBOARD.INFOS.FORM.CONTENT_PLACEHOLDER' | translate"
+            ></textarea>
+            @if (content?.invalid && content?.touched) {
+              <mat-error>
+                @if (content?.errors?.['required']) {
+                  <span>{{ 'DASHBOARD.INFOS.FORM.ERRORS.CONTENT_REQUIRED' | translate }}</span>
+                }
+                @if (content?.errors?.['maxlength']) {
+                  <span>{{ 'DASHBOARD.INFOS.FORM.ERRORS.CONTENT_MAX_LENGTH' | translate }}</span>
+                }
+              </mat-error>
+            }
+          </mat-form-field>
+        </form>
+      </mat-dialog-content>
+      <mat-dialog-actions>
+        <button mat-button (click)="onClose()" [disabled]="submitting" class="btn-cancel">
+          {{ 'DASHBOARD.INFOS.FORM.CANCEL' | translate }}
+        </button>
+        <button mat-raised-button color="primary" (click)="onSubmit($event)" [disabled]="submitting || infoForm.invalid" class="btn-save">
+          {{ (submitting ? 'DASHBOARD.INFOS.FORM.SUBMITTING' : 'DASHBOARD.INFOS.FORM.SUBMIT') | translate }}
+        </button>
+      </mat-dialog-actions>
+    </div>
+  </div>
+}

@@ -1,0 +1,203 @@
+{
+  "APP": {
+    "TITLE": "MusApp"
+  },
+  "LANGUAGE": {
+    "LABEL": "Language",
+    "ENGLISH": "English",
+    "POLISH": "Polski",
+    "GERMAN": "Deutsch"
+  },
+  "AUTH": {
+    "LOGIN": {
+      "TITLE": "Welcome Back",
+      "SUBTITLE": "Sign in to your account",
+      "EMAIL": "Email Address",
+      "EMAIL_PLACEHOLDER": "john@example.com",
+      "PASSWORD": "Password",
+      "PASSWORD_PLACEHOLDER": "••••••••",
+      "SUBMIT": "Sign In",
+      "SUBMITTING": "Signing In...",
+      "NO_ACCOUNT": "Don't have an account?",
+      "CREATE_ACCOUNT": "Create one",
+      "RESEND_LINK": "Click here to resend verification email",
+      "RESEND_SUCCESS": "Verification email sent successfully",
+      "EMAIL_NOT_VERIFIED": "Your email is not verified yet.",
+      "ERRORS": {
+        "EMAIL_REQUIRED": "Email is required",
+        "EMAIL_INVALID": "Please enter a valid email",
+        "PASSWORD_REQUIRED": "Password is required",
+        "LOGIN_FAILED": "Login failed. Please try again.",
+        "RESEND_FAILED": "Failed to resend verification email."
+      }
+    },
+    "REGISTER": {
+      "TITLE": "Create Account",
+      "SUBTITLE": "Join MusApp today",
+      "NAME": "Full Name",
+      "NAME_PLACEHOLDER": "John Doe",
+      "EMAIL": "Email Address",
+      "EMAIL_PLACEHOLDER": "john@example.com",
+      "PASSWORD": "Password",
+      "PASSWORD_PLACEHOLDER": "••••••••",
+      "CONFIRM_PASSWORD": "Confirm Password",
+      "CONFIRM_PASSWORD_PLACEHOLDER": "••••••••",
+      "SUBMIT": "Create Account",
+      "SUBMITTING": "Creating Account...",
+      "HAVE_ACCOUNT": "Already have an account?",
+      "SIGN_IN": "Sign in",
+      "ERRORS": {
+        "NAME_REQUIRED": "Name is required",
+        "NAME_MIN_LENGTH": "Name must be at least 2 characters",
+        "EMAIL_REQUIRED": "Email is required",
+        "EMAIL_INVALID": "Please enter a valid email",
+        "PASSWORD_REQUIRED": "Password is required",
+        "PASSWORD_MIN_LENGTH": "Password must be at least 8 characters",
+        "PASSWORD_PATTERN": "Password must contain uppercase, lowercase, number and special character",
+        "PASSWORD_MISMATCH": "Passwords do not match",
+        "REGISTRATION_FAILED": "Registration failed. Please try again."
+      }
+    },
+    "VERIFY_EMAIL": {
+      "VERIFYING": "Verifying your email...",
+      "PLEASE_WAIT": "Please wait while we verify your account.",
+      "SUCCESS_TITLE": "Email Verified!",
+      "REDIRECTING": "Redirecting to login page...",
+      "GO_TO_LOGIN": "Go to Login",
+      "FAILED_TITLE": "Verification Failed",
+      "REGISTER_AGAIN": "Register Again",
+      "TRY_LOGIN": "Try to Login",
+      "INVALID_LINK": "Invalid verification link",
+      "VERIFICATION_FAILED": "Verification failed. Please try again."
+    }
+  },
+  "DASHBOARD": {
+    "TITLE": "Dashboard",
+    "LOGOUT": "Logout",
+    "LOGGING_OUT": "Logging out...",
+    "WELCOME": "Welcome, {{name}}!",
+    "USER_INFO": {
+      "EMAIL": "Email:",
+      "USER_ID": "User ID:",
+      "VERIFIED": "Verified:",
+      "VERIFIED_YES": "✓ Verified",
+      "VERIFIED_NO": "✗ Not Verified",
+      "EDIT_PROFILE": "Edit Profile",
+      "DELETE_ACCOUNT": "Delete Account"
+    },
+    "PROFILE_EDIT": {
+      "TITLE": "Edit Profile",
+      "NAME_LABEL": "Name",
+      "NAME_PLACEHOLDER": "Enter your name",
+      "EMAIL_LABEL": "Email",
+      "EMAIL_PLACEHOLDER": "Enter your email",
+      "PASSWORD_LABEL": "New Password (optional)",
+      "PASSWORD_PLACEHOLDER": "Leave empty to keep current",
+      "CANCEL": "Cancel",
+      "SAVE": "Save Changes",
+      "SAVING": "Saving...",
+      "SUCCESS": "Profile updated successfully!",
+      "ERRORS": {
+        "NAME_REQUIRED": "Name is required",
+        "NAME_MIN_LENGTH": "Name must be at least 2 characters",
+        "EMAIL_REQUIRED": "Email is required",
+        "EMAIL_INVALID": "Please enter a valid email address",
+        "PASSWORD_MIN_LENGTH": "Password must be at least 8 characters",
+        "UPDATE_FAILED": "Failed to update profile. Please try again."
+      }
+    },
+    "DELETE_ACCOUNT": {
+      "CONFIRM_TITLE": "Delete Account",
+      "CONFIRM_MESSAGE": "Are you sure you want to delete your account? This action cannot be undone.",
+      "CONFIRM_WARNING": "All your data will be permanently deleted.",
+      "CONFIRM_BUTTON": "Yes, Delete My Account",
+      "CANCEL_BUTTON": "Cancel",
+      "DELETING": "Deleting...",
+      "SUCCESS": "Account deleted successfully",
+      "FAILED": "Failed to delete account. Please try again."
+    },
+    "INFOS": {
+      "TITLE": "📝 My Infos",
+      "ADD_NEW": "+ Add New Info",
+      "ADD_TITLE": "Add New Info",
+      "EDIT_TITLE": "Edit Info",
+      "FORM": {
+        "ADD_TITLE": "Add New Info",
+        "EDIT_TITLE": "Edit Info",
+        "TITLE_LABEL": "Title",
+        "TITLE_PLACEHOLDER": "Enter a title",
+        "CONTENT_LABEL": "Content",
+        "CONTENT_PLACEHOLDER": "Enter your content",
+        "CANCEL": "Cancel",
+        "SUBMIT": "Save",
+        "SUBMITTING": "Saving...",
+        "CREATE": "Create",
+        "UPDATE": "Update",
+        "SAVING": "Saving...",
+        "ERRORS": {
+          "TITLE_REQUIRED": "Title is required",
+          "TITLE_MAX_LENGTH": "Title must be less than 200 characters",
+          "CONTENT_REQUIRED": "Content is required",
+          "CONTENT_MAX_LENGTH": "Content must be less than 5000 characters"
+        }
+      },
+      "LIST": {
+        "CREATED": "Created:",
+        "UPDATED": "Updated:",
+        "EDIT": "Edit",
+        "DELETE": "Delete",
+        "EMPTY": "📭 No infos yet. Click \"Add New Info\" to create your first one!",
+        "LOADING": "Loading infos...",
+        "DELETE_CONFIRM": "Are you sure you want to delete \"{{title}}\"?",
+        "DELETE_FAILED": "Failed to delete info. Please try again.",
+        "SAVE_FAILED": "Failed to save info. Please try again."
+      },
+      "LANGUAGES": {
+        "TITLE": "Manage Translations",
+        "MANAGE": "Manage translations",
+        "TRANSLATION": "Translation",
+        "NO_TRANSLATION": "No translation available for this language yet.",
+        "ADD_TRANSLATION": "+ Add Translation",
+        "NEW_TRANSLATION": "New Translation",
+        "EDIT_TRANSLATION": "Edit Translation",
+        "EDIT": "Edit",
+        "DELETE": "Delete",
+        "SAVE": "Save Translation"
+      }
+    },
+    "LANGUAGES": {
+      "MANAGE_TITLE": "Manage Languages",
+      "YOUR_LANGUAGES": "Your Languages",
+      "NO_LANGUAGES": "No languages available. Please add at least one language.",
+      "NO_LANGUAGES_YET": "You haven't created any languages yet.",
+      "ADD_LANGUAGE": "Add Language",
+      "EDIT_LANGUAGE": "Edit Language",
+      "CODE_LABEL": "Language Code",
+      "NAME_LABEL": "Language Name",
+      "CODE_PLACEHOLDER": "e.g., en, pl, fr (2-10 lowercase letters)",
+      "NAME_PLACEHOLDER": "e.g., English, Polski, Français",
+      "CREATE": "Create Language",
+      "SAVE": "Save Changes",
+      "EDIT": "Edit",
+      "DELETE": "Delete",
+      "CANCEL": "Cancel",
+      "ERRORS": {
+        "CODE_REQUIRED": "Language code is required",
+        "CODE_PATTERN": "Code must contain only lowercase letters (a-z)",
+        "CODE_LENGTH": "Code must be between 2 and 10 characters",
+        "NAME_REQUIRED": "Language name is required",
+        "NAME_MAX_LENGTH": "Name cannot exceed 100 characters"
+      }
+    },
+    "JWT_INFO": {
+      "TITLE": "🔐 JWT Authentication Active",
+      "DESCRIPTION": "Your session is protected with JWT tokens:",
+      "ACCESS_TOKEN": "Access Token:",
+      "ACCESS_TOKEN_VALIDITY": "Valid for 15 minutes",
+      "REFRESH_TOKEN": "Refresh Token:",
+      "REFRESH_TOKEN_VALIDITY": "Valid for 7 days",
+      "AUTO_REFRESH": "Tokens automatically refresh when needed",
+      "PRODUCTION_NOTE": "Secure HTTP-only storage recommended for production"
+    }
+  }
+}

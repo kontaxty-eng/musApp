@@ -1,0 +1,94 @@
+@if (show) {
+  <div class="modal-overlay" (click)="onClose()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2 mat-dialog-title>
+        {{ 'DASHBOARD.PROFILE_EDIT.TITLE' | translate }}
+        <button mat-icon-button class="btn-close" (click)="onClose()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </h2>
+      <mat-dialog-content>
+        @if (successMessage) {
+          <div class="success-message">
+            <mat-icon color="primary">check_circle</mat-icon>
+            {{ successMessage }}
+          </div>
+        }
+        @if (errorMessage) {
+          <div class="error-message-banner">
+            <mat-icon color="warn">error</mat-icon>
+            {{ errorMessage }}
+          </div>
+        }
+        <form [formGroup]="profileForm" (ngSubmit)="onSubmit($event)">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'DASHBOARD.PROFILE_EDIT.NAME_LABEL' | translate }}</mat-label>
+            <input matInput
+              type="text"
+              id="profile-name"
+              formControlName="name"
+              [placeholder]="'DASHBOARD.PROFILE_EDIT.NAME_PLACEHOLDER' | translate"
+            />
+            @if (profileName?.invalid && profileName?.touched) {
+              <mat-error>
+                @if (profileName?.errors?.['required']) {
+                  <span>{{ 'DASHBOARD.PROFILE_EDIT.ERRORS.NAME_REQUIRED' | translate }}</span>
+                }
+                @if (profileName?.errors?.['minlength']) {
+                  <span>{{ 'DASHBOARD.PROFILE_EDIT.ERRORS.NAME_MIN_LENGTH' | translate }}</span>
+                }
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'DASHBOARD.PROFILE_EDIT.EMAIL_LABEL' | translate }}</mat-label>
+            <input matInput
+              type="email"
+              id="profile-email"
+              formControlName="email"
+              [placeholder]="'DASHBOARD.PROFILE_EDIT.EMAIL_PLACEHOLDER' | translate"
+            />
+            <mat-icon matPrefix>email</mat-icon>
+            @if (profileEmail?.invalid && profileEmail?.touched) {
+              <mat-error>
+                @if (profileEmail?.errors?.['required']) {
+                  <span>{{ 'DASHBOARD.PROFILE_EDIT.ERRORS.EMAIL_REQUIRED' | translate }}</span>
+                }
+                @if (profileEmail?.errors?.['email']) {
+                  <span>{{ 'DASHBOARD.PROFILE_EDIT.ERRORS.EMAIL_INVALID' | translate }}</span>
+                }
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>{{ 'DASHBOARD.PROFILE_EDIT.PASSWORD_LABEL' | translate }}</mat-label>
+            <input matInput
+              type="password"
+              id="profile-password"
+              formControlName="password"
+              [placeholder]="'DASHBOARD.PROFILE_EDIT.PASSWORD_PLACEHOLDER' | translate"
+            />
+            <mat-icon matPrefix>lock</mat-icon>
+            @if (profilePassword?.invalid && profilePassword?.touched) {
+              <mat-error>
+                @if (profilePassword?.errors?.['minlength']) {
+                  <span>{{ 'DASHBOARD.PROFILE_EDIT.ERRORS.PASSWORD_MIN_LENGTH' | translate }}</span>
+                }
+              </mat-error>
+            }
+          </mat-form-field>
+        </form>
+      </mat-dialog-content>
+      <mat-dialog-actions align="end">
+        <button mat-button (click)="onClose()" [disabled]="submitting" class="btn-cancel">
+          {{ 'DASHBOARD.PROFILE_EDIT.CANCEL' | translate }}
+        </button>
+        <button mat-raised-button color="primary" (click)="onSubmit($event)" [disabled]="submitting || profileForm.invalid" class="btn-save">
+          {{ (submitting ? 'DASHBOARD.PROFILE_EDIT.SAVING' : 'DASHBOARD.PROFILE_EDIT.SAVE') | translate }}
+        </button>
+      </mat-dialog-actions>
+    </div>
+  </div>
+}

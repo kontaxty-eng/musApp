@@ -1,0 +1,203 @@
+{
+  "APP": {
+    "TITLE": "MusApp"
+  },
+  "LANGUAGE": {
+    "LABEL": "Sprache",
+    "ENGLISH": "English",
+    "POLISH": "Polski",
+    "GERMAN": "Deutsch"
+  },
+  "AUTH": {
+    "LOGIN": {
+      "TITLE": "Willkommen zurück",
+      "SUBTITLE": "Melden Sie sich bei Ihrem Konto an",
+      "EMAIL": "E-Mail-Adresse",
+      "EMAIL_PLACEHOLDER": "max@beispiel.de",
+      "PASSWORD": "Passwort",
+      "PASSWORD_PLACEHOLDER": "••••••••",
+      "SUBMIT": "Anmelden",
+      "SUBMITTING": "Anmeldung läuft...",
+      "NO_ACCOUNT": "Noch kein Konto?",
+      "CREATE_ACCOUNT": "Jetzt erstellen",
+      "RESEND_LINK": "Klicken Sie hier, um die Bestätigungs-E-Mail erneut zu senden",
+      "RESEND_SUCCESS": "Bestätigungs-E-Mail erfolgreich gesendet",
+      "EMAIL_NOT_VERIFIED": "Ihre E-Mail ist noch nicht bestätigt.",
+      "ERRORS": {
+        "EMAIL_REQUIRED": "E-Mail ist erforderlich",
+        "EMAIL_INVALID": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "PASSWORD_REQUIRED": "Passwort ist erforderlich",
+        "LOGIN_FAILED": "Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+        "RESEND_FAILED": "Bestätigungs-E-Mail konnte nicht erneut gesendet werden."
+      }
+    },
+    "REGISTER": {
+      "TITLE": "Konto erstellen",
+      "SUBTITLE": "Werden Sie noch heute Mitglied bei MusApp",
+      "NAME": "Vollständiger Name",
+      "NAME_PLACEHOLDER": "Max Mustermann",
+      "EMAIL": "E-Mail-Adresse",
+      "EMAIL_PLACEHOLDER": "max@beispiel.de",
+      "PASSWORD": "Passwort",
+      "PASSWORD_PLACEHOLDER": "••••••••",
+      "CONFIRM_PASSWORD": "Passwort bestätigen",
+      "CONFIRM_PASSWORD_PLACEHOLDER": "••••••••",
+      "SUBMIT": "Konto erstellen",
+      "SUBMITTING": "Konto wird erstellt...",
+      "HAVE_ACCOUNT": "Haben Sie bereits ein Konto?",
+      "SIGN_IN": "Anmelden",
+      "ERRORS": {
+        "NAME_REQUIRED": "Name ist erforderlich",
+        "NAME_MIN_LENGTH": "Name muss mindestens 2 Zeichen lang sein",
+        "EMAIL_REQUIRED": "E-Mail ist erforderlich",
+        "EMAIL_INVALID": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "PASSWORD_REQUIRED": "Passwort ist erforderlich",
+        "PASSWORD_MIN_LENGTH": "Passwort muss mindestens 8 Zeichen lang sein",
+        "PASSWORD_PATTERN": "Passwort muss Groß- und Kleinbuchstaben, Zahlen und Sonderzeichen enthalten",
+        "PASSWORD_MISMATCH": "Passwörter stimmen nicht überein",
+        "REGISTRATION_FAILED": "Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut."
+      }
+    },
+    "VERIFY_EMAIL": {
+      "VERIFYING": "E-Mail wird überprüft...",
+      "PLEASE_WAIT": "Bitte warten Sie, während wir Ihr Konto überprüfen.",
+      "SUCCESS_TITLE": "E-Mail bestätigt!",
+      "REDIRECTING": "Weiterleitung zur Anmeldeseite...",
+      "GO_TO_LOGIN": "Zur Anmeldung",
+      "FAILED_TITLE": "Bestätigung fehlgeschlagen",
+      "REGISTER_AGAIN": "Erneut registrieren",
+      "TRY_LOGIN": "Zur Anmeldung",
+      "INVALID_LINK": "Ungültiger Bestätigungslink",
+      "VERIFICATION_FAILED": "Bestätigung fehlgeschlagen. Bitte versuchen Sie es erneut."
+    }
+  },
+  "DASHBOARD": {
+    "TITLE": "Dashboard",
+    "LOGOUT": "Abmelden",
+    "LOGGING_OUT": "Abmeldung läuft...",
+    "WELCOME": "Willkommen, {{name}}!",
+    "USER_INFO": {
+      "EMAIL": "E-Mail:",
+      "USER_ID": "Benutzer-ID:",
+      "VERIFIED": "Bestätigt:",
+      "VERIFIED_YES": "✓ Bestätigt",
+      "VERIFIED_NO": "✗ Nicht bestätigt",
+      "EDIT_PROFILE": "Profil bearbeiten",
+      "DELETE_ACCOUNT": "Konto löschen"
+    },
+    "PROFILE_EDIT": {
+      "TITLE": "Profil bearbeiten",
+      "NAME_LABEL": "Name",
+      "NAME_PLACEHOLDER": "Geben Sie Ihren Namen ein",
+      "EMAIL_LABEL": "E-Mail",
+      "EMAIL_PLACEHOLDER": "Geben Sie Ihre E-Mail ein",
+      "PASSWORD_LABEL": "Neues Passwort (optional)",
+      "PASSWORD_PLACEHOLDER": "Leer lassen, um aktuelles zu behalten",
+      "CANCEL": "Abbrechen",
+      "SAVE": "Änderungen speichern",
+      "SAVING": "Wird gespeichert...",
+      "SUCCESS": "Profil erfolgreich aktualisiert!",
+      "ERRORS": {
+        "NAME_REQUIRED": "Name ist erforderlich",
+        "NAME_MIN_LENGTH": "Name muss mindestens 2 Zeichen lang sein",
+        "EMAIL_REQUIRED": "E-Mail ist erforderlich",
+        "EMAIL_INVALID": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "PASSWORD_MIN_LENGTH": "Passwort muss mindestens 8 Zeichen lang sein",
+        "UPDATE_FAILED": "Profil konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut."
+      }
+    },
+    "DELETE_ACCOUNT": {
+      "CONFIRM_TITLE": "Konto löschen",
+      "CONFIRM_MESSAGE": "Sind Sie sicher, dass Sie Ihr Konto löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "CONFIRM_WARNING": "Alle Ihre Daten werden dauerhaft gelöscht.",
+      "CONFIRM_BUTTON": "Ja, mein Konto löschen",
+      "CANCEL_BUTTON": "Abbrechen",
+      "DELETING": "Wird gelöscht...",
+      "SUCCESS": "Konto erfolgreich gelöscht",
+      "FAILED": "Konto konnte nicht gelöscht werden. Bitte versuchen Sie es erneut."
+    },
+    "INFOS": {
+      "TITLE": "📝 Meine Informationen",
+      "ADD_NEW": "+ Neue Information hinzufügen",
+      "ADD_TITLE": "Neue Information hinzufügen",
+      "EDIT_TITLE": "Information bearbeiten",
+      "FORM": {
+        "ADD_TITLE": "Neue Info hinzufügen",
+        "EDIT_TITLE": "Info bearbeiten",
+        "TITLE_LABEL": "Titel",
+        "TITLE_PLACEHOLDER": "Titel eingeben",
+        "CONTENT_LABEL": "Inhalt",
+        "CONTENT_PLACEHOLDER": "Inhalt eingeben",
+        "CANCEL": "Abbrechen",
+        "SUBMIT": "Speichern",
+        "SUBMITTING": "Speichern...",
+        "CREATE": "Erstellen",
+        "UPDATE": "Aktualisieren",
+        "SAVING": "Wird gespeichert...",
+        "ERRORS": {
+          "TITLE_REQUIRED": "Titel ist erforderlich",
+          "TITLE_MAX_LENGTH": "Titel muss kürzer als 200 Zeichen sein",
+          "CONTENT_REQUIRED": "Inhalt ist erforderlich",
+          "CONTENT_MAX_LENGTH": "Inhalt muss kürzer als 5000 Zeichen sein"
+        }
+      },
+      "LIST": {
+        "CREATED": "Erstellt:",
+        "UPDATED": "Aktualisiert:",
+        "EDIT": "Bearbeiten",
+        "DELETE": "Löschen",
+        "EMPTY": "📭 Noch keine Informationen vorhanden. Klicken Sie auf \"Neue Information hinzufügen\", um die erste zu erstellen!",
+        "LOADING": "Informationen werden geladen...",
+        "DELETE_CONFIRM": "Möchten Sie \"{{title}}\" wirklich löschen?",
+        "DELETE_FAILED": "Information konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
+        "SAVE_FAILED": "Information konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+      },
+      "LANGUAGES": {
+        "TITLE": "Übersetzungen verwalten",
+        "MANAGE": "Übersetzungen verwalten",
+        "TRANSLATION": "Übersetzung",
+        "NO_TRANSLATION": "Für diese Sprache ist noch keine Übersetzung verfügbar.",
+        "ADD_TRANSLATION": "+ Übersetzung hinzufügen",
+        "NEW_TRANSLATION": "Neue Übersetzung",
+        "EDIT_TRANSLATION": "Übersetzung bearbeiten",
+        "EDIT": "Bearbeiten",
+        "DELETE": "Löschen",
+        "SAVE": "Übersetzung speichern"
+      }
+    },
+    "LANGUAGES": {
+      "MANAGE_TITLE": "Sprachen verwalten",
+      "YOUR_LANGUAGES": "Ihre Sprachen",
+      "NO_LANGUAGES": "Keine Sprachen verfügbar. Fügen Sie mindestens eine Sprache hinzu.",
+      "NO_LANGUAGES_YET": "Sie haben noch keine Sprachen erstellt.",
+      "ADD_LANGUAGE": "Sprache hinzufügen",
+      "EDIT_LANGUAGE": "Sprache bearbeiten",
+      "CODE_LABEL": "Sprachcode",
+      "NAME_LABEL": "Sprachname",
+      "CODE_PLACEHOLDER": "z.B. en, pl, fr (2-10 Kleinbuchstaben)",
+      "NAME_PLACEHOLDER": "z.B. English, Polski, Français",
+      "CREATE": "Sprache erstellen",
+      "SAVE": "Änderungen speichern",
+      "EDIT": "Bearbeiten",
+      "DELETE": "Löschen",
+      "CANCEL": "Abbrechen",
+      "ERRORS": {
+        "CODE_REQUIRED": "Sprachcode ist erforderlich",
+        "CODE_PATTERN": "Code darf nur Kleinbuchstaben (a-z) enthalten",
+        "CODE_LENGTH": "Code muss zwischen 2 und 10 Zeichen lang sein",
+        "NAME_REQUIRED": "Sprachname ist erforderlich",
+        "NAME_MAX_LENGTH": "Name darf 100 Zeichen nicht überschreiten"
+      }
+    },
+    "JWT_INFO": {
+      "TITLE": "🔐 JWT-Authentifizierung aktiv",
+      "DESCRIPTION": "Ihre Sitzung wird durch JWT-Tokens geschützt:",
+      "ACCESS_TOKEN": "Zugriffstoken:",
+      "ACCESS_TOKEN_VALIDITY": "Gültig für 15 Minuten",
+      "REFRESH_TOKEN": "Aktualisierungstoken:",
+      "REFRESH_TOKEN_VALIDITY": "Gültig für 7 Tage",
+      "AUTO_REFRESH": "Tokens werden bei Bedarf automatisch aktualisiert",
+      "PRODUCTION_NOTE": "Sichere HTTP-only-Speicherung wird für die Produktion empfohlen"
+    }
+  }
+}

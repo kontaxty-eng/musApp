@@ -1,0 +1,33 @@
+<div class="verify-container">
+  <div class="verify-card">
+    @if (loading()) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <h2>{{ 'AUTH.VERIFY_EMAIL.VERIFYING' | translate }}</h2>
+        <p>{{ 'AUTH.VERIFY_EMAIL.PLEASE_WAIT' | translate }}</p>
+      </div>
+    }
+
+    @if (!loading() && success()) {
+      <div class="success">
+        <div class="icon-success">✓</div>
+        <h2>{{ 'AUTH.VERIFY_EMAIL.SUCCESS_TITLE' | translate }}</h2>
+        <p>{{ successMessage() }}</p>
+        <p class="redirect-message">{{ 'AUTH.VERIFY_EMAIL.REDIRECTING' | translate }}</p>
+        <a routerLink="/login" class="btn-primary">{{ 'AUTH.VERIFY_EMAIL.GO_TO_LOGIN' | translate }}</a>
+      </div>
+    }
+
+    @if (!loading() && !success()) {
+      <div class="error">
+        <div class="icon-error">✗</div>
+        <h2>{{ 'AUTH.VERIFY_EMAIL.FAILED_TITLE' | translate }}</h2>
+        <p>{{ errorMessage() }}</p>
+        <div class="actions">
+          <a routerLink="/register" class="btn-secondary">{{ 'AUTH.VERIFY_EMAIL.REGISTER_AGAIN' | translate }}</a>
+          <a routerLink="/login" class="btn-primary">{{ 'AUTH.VERIFY_EMAIL.TRY_LOGIN' | translate }}</a>
+        </div>
+      </div>
+    }
+  </div>
+</div>

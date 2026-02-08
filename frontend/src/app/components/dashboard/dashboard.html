@@ -1,0 +1,158 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>{{ 'DASHBOARD.TITLE' | translate }}</h1>
+    <div class="header-actions">
+      <mat-slide-toggle 
+        [checked]="themeService.isDarkMode()" 
+        (change)="themeService.toggleTheme()"
+        class="theme-toggle">
+        <mat-icon>{{ themeService.isDarkMode() ? 'dark_mode' : 'light_mode' }}</mat-icon>
+      </mat-slide-toggle>
+      <div class="language-switcher">
+        <label for="language-select">{{ 'LANGUAGE.LABEL' | translate }}:</label>
+        <select id="language-select" (change)="switchLanguage($event)" [value]="currentLanguage">
+          <option value="en">{{ 'LANGUAGE.ENGLISH' | translate }}</option>
+          <option value="pl">{{ 'LANGUAGE.POLISH' | translate }}</option>
+          <option value="de">{{ 'LANGUAGE.GERMAN' | translate }}</option>
+        </select>
+      </div>
+      <button (click)="logout()" class="btn-logout" [disabled]="loading()">
+        {{ (loading() ? 'DASHBOARD.LOGGING_OUT' : 'DASHBOARD.LOGOUT') | translate }}
+      </button>
+    </div>
+  </div>
+
+  @if (user) {
+    <div class="dashboard-content">
+      <div class="welcome-card">
+        <h2>{{ 'DASHBOARD.WELCOME' | translate:{name: user.name} }}</h2>
+        <div class="user-actions">
+          <button class="btn-edit-profile" (click)="openProfileEdit()">
+            {{ 'DASHBOARD.USER_INFO.EDIT_PROFILE' | translate }}
+          </button>
+          <button class="btn-manage-languages" (click)="openLanguageManagement()">
+            {{ 'DASHBOARD.LANGUAGES.MANAGE_TITLE' | translate }}
+          </button>
+          <button class="btn-delete-account" (click)="openDeleteConfirm()">
+            {{ 'DASHBOARD.USER_INFO.DELETE_ACCOUNT' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <!-- My Infos Section -->
+      <div class="infos-section">
+        <div class="section-header">
+          <h3>{{ 'DASHBOARD.INFOS.TITLE' | translate }}</h3>
+          <button class="btn-add" (click)="openAddInfoForm()">
+            {{ 'DASHBOARD.INFOS.ADD_NEW' | translate }}
+          </button>
+        </div>
+
+        <!-- Infos List -->
+        @if (!loading()) {
+          <div class="infos-list">
+            @for (info of infos(); track info.id) {
+              <div class="info-card">
+                <div class="info-header">
+                  <h5>{{ info.title }}</h5>
+                  <div class="info-actions">
+                    <button class="btn-icon btn-languages" (click)="openTranslationsModal(info)" [title]="'DASHBOARD.INFOS.LANGUAGES.MANAGE' | translate">
+                      <mat-icon>language</mat-icon>
+                    </button>
+                    <button class="btn-icon" (click)="openEditInfoForm(info)" [title]="'DASHBOARD.INFOS.LIST.EDIT' | translate">
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    <button class="btn-icon" (click)="deleteInfo(info)" [title]="'DASHBOARD.INFOS.LIST.DELETE' | translate">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </div>
+                </div>
+                <p class="info-content">{{ info.content }}</p>
+                <div class="info-meta">
+                  <span>{{ 'DASHBOARD.INFOS.LIST.CREATED' | translate }} {{ info.createdAt | date:'short' }}</span>
+                  @if (info.updatedAt !== info.createdAt) {
+                    <span>{{ 'DASHBOARD.INFOS.LIST.UPDATED' | translate }} {{ info.updatedAt | date:'short' }}</span>
+                  }
+                  @if (info.languages && info.languages.length > 0) {
+                    <div class="language-badges">
+                      @for (lang of info.languages; track lang.id) {
+                        <span class="language-badge">{{ lang.language.code.toUpperCase() }}</span>
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+
+            @if (infos().length === 0) {
+              <div class="empty-state">
+                <p>{{ 'DASHBOARD.INFOS.LIST.EMPTY' | translate }}</p>
+              </div>
+            }
+          </div>
+        }
+
+        @if (loading()) {
+          <div class="loading-state">
+            <p>{{ 'DASHBOARD.INFOS.LIST.LOADING' | translate }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Modal Components -->
+<app-info-form-modal
+  [show]="showInfoForm"
+  [editingInfo]="editingInfo"
+  [submitting]="infoSubmitting"
+  (close)="closeInfoForm()"
+  (submit)="submitInfo($event)"
+/>
+
+<app-profile-edit-modal
+  [show]="showProfileEdit"
+  [user]="user"
+  [submitting]="profileSubmitting"
+  [success]="profileSuccess"
+  [errorMessage]="profileError"
+  (close)="closeProfileEdit()"
+  (submit)="submitProfileUpdate($event)"
+/>
+
+<app-delete-account-modal
+  [show]="showDeleteConfirm"
+  [deleting]="deleteSubmitting"
+  (close)="closeDeleteConfirm()"
+  (confirm)="confirmDeleteAccount()"
+/>
+
+<app-info-translations-modal
+  [show]="showLanguageModal"
+  [info]="selectedInfo"
+  [languages]="userLanguages()"
+  [activeLanguageTab]="activeLanguageTab"
+  [editingTranslation]="editingTranslation"
+  [submitting]="translationSubmitting"
+  (close)="closeTranslationsModal()"
+  (selectTab)="selectTranslationTab($event)"
+  (addTranslation)="addTranslation($event)"
+  (editTranslation)="editTranslation($event)"
+  (deleteTranslation)="deleteTranslation($event)"
+  (submitTranslation)="submitTranslation($event)"
+  (cancelTranslation)="cancelTranslation()"
+/>
+
+<app-language-management-modal
+  [show]="showLanguageManagement()"
+  [languages]="userLanguages()"
+  [editingLanguage]="editingUserLanguage"
+  [submitting]="languageCrudSubmitting"
+  (close)="closeLanguageManagement()"
+  (create)="createLanguage($event)"
+  (update)="updateLanguage($event)"
+  (delete)="deleteLanguage($event)"
+  (edit)="editLanguage($event)"
+  (cancelEdit)="cancelEditLanguage()"
+/>

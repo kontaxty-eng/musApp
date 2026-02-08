@@ -1,0 +1,103 @@
+@if (show) {
+  <div class="modal-overlay" (click)="onClose()">
+    <div class="modal-content language-modal" (click)="$event.stopPropagation()">
+      <h2 mat-dialog-title>
+        {{ 'DASHBOARD.LANGUAGES.MANAGE_TITLE' | translate }}
+        <button mat-icon-button class="btn-close" (click)="onClose()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </h2>
+
+      <mat-dialog-content>
+        <!-- Language List -->
+        @if (languages.length > 0) {
+          <div class="languages-list">
+            <h3>{{ 'DASHBOARD.LANGUAGES.YOUR_LANGUAGES' | translate }}</h3>
+            <mat-list>
+              @for (lang of languages; track lang.id) {
+                <mat-list-item>
+                  <div matListItemTitle>
+                    <strong>{{ lang.name }}</strong>
+                    <span class="language-code">({{ lang.code }})</span>
+                  </div>
+                  <div matListItemMeta class="language-actions">
+                    <button mat-icon-button color="primary" (click)="onEdit(lang)" class="btn-edit-lang">
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button color="warn" (click)="onDelete(lang.id)" class="btn-delete-lang">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </div>
+                </mat-list-item>
+                <mat-divider></mat-divider>
+              }
+            </mat-list>
+          </div>
+        } @else {
+          <div class="no-languages">
+            <p>{{ 'DASHBOARD.LANGUAGES.NO_LANGUAGES_YET' | translate }}</p>
+          </div>
+        }
+
+        <!-- Language CRUD Form -->
+        <div class="language-crud-form">
+          <h3>{{ (editingLanguage ? 'DASHBOARD.LANGUAGES.EDIT_LANGUAGE' : 'DASHBOARD.LANGUAGES.ADD_LANGUAGE') | translate }}</h3>
+          <form [formGroup]="languageCrudForm" (ngSubmit)="onSubmit()">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'DASHBOARD.LANGUAGES.CODE_LABEL' | translate }}</mat-label>
+              <input matInput
+                id="lang-code"
+                type="text"
+                formControlName="code"
+                [placeholder]="'DASHBOARD.LANGUAGES.CODE_PLACEHOLDER' | translate"
+              />
+              @if (langCrudCode?.invalid && langCrudCode?.touched) {
+                <mat-error>
+                  @if (langCrudCode?.errors?.['required']) {
+                    <span>{{ 'DASHBOARD.LANGUAGES.ERRORS.CODE_REQUIRED' | translate }}</span>
+                  }
+                  @if (langCrudCode?.errors?.['pattern']) {
+                    <span>{{ 'DASHBOARD.LANGUAGES.ERRORS.CODE_PATTERN' | translate }}</span>
+                  }
+                  @if (langCrudCode?.errors?.['minlength'] || langCrudCode?.errors?.['maxlength']) {
+                    <span>{{ 'DASHBOARD.LANGUAGES.ERRORS.CODE_LENGTH' | translate }}</span>
+                  }
+                </mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'DASHBOARD.LANGUAGES.NAME_LABEL' | translate }}</mat-label>
+              <input matInput
+                id="lang-name"
+                type="text"
+                formControlName="name"
+                [placeholder]="'DASHBOARD.LANGUAGES.NAME_PLACEHOLDER' | translate"
+              />
+              @if (langCrudName?.invalid && langCrudName?.touched) {
+                <mat-error>
+                  @if (langCrudName?.errors?.['required']) {
+                    <span>{{ 'DASHBOARD.LANGUAGES.ERRORS.NAME_REQUIRED' | translate }}</span>
+                  }
+                  @if (langCrudName?.errors?.['maxlength']) {
+                    <span>{{ 'DASHBOARD.LANGUAGES.ERRORS.NAME_MAX_LENGTH' | translate }}</span>
+                  }
+                </mat-error>
+              }
+            </mat-form-field>
+          </form>
+        </div>
+      </mat-dialog-content>
+      <mat-dialog-actions align="end">
+        @if (editingLanguage) {
+          <button mat-button (click)="onCancelEdit()" class="btn-secondary">
+            {{ 'DASHBOARD.LANGUAGES.CANCEL' | translate }}
+          </button>
+        }
+        <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="languageCrudForm.invalid || submitting" class="btn-primary">
+          {{ (editingLanguage ? 'DASHBOARD.LANGUAGES.SAVE' : 'DASHBOARD.LANGUAGES.CREATE') | translate }}
+        </button>
+      </mat-dialog-actions>
+    </div>
+  </div>
+}

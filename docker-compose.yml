@@ -1,0 +1,78 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: musapp-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=musapp
+      - POSTGRES_PASSWORD=musapp123
+      - POSTGRES_DB=musapp_db
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - musapp-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U musapp -d musapp_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      target: development
+    container_name: musapp-backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - FRONTEND_URL=http://localhost:4200
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USERNAME=musapp
+      - DB_PASSWORD=musapp123
+      - DB_NAME=musapp_db
+    networks:
+      - musapp-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./frontend
+      target: development
+    container_name: musapp-frontend
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.angular
+    environment:
+      - NODE_ENV=development
+    networks:
+      - musapp-network
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  musapp-network:
+    driver: bridge
+
+volumes:
+  postgres-data:

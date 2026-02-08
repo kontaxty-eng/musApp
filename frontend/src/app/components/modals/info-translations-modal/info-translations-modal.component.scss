@@ -1,0 +1,37 @@
+// Info translations modal - Material Design styles
+.language-modal {
+  .mat-mdc-tab-body-content {
+    padding: 16px 0;
+  }
+}
+
+mat-card {
+  margin-bottom: 16px;
+  
+  mat-card-header {
+    .translation-actions {
+      display: flex;
+      gap: 8px;
+    }
+  }
+}
+
+.translation-form {
+  background: #f5f7fa;
+  padding: 20px;
+  border-radius: 8px;
+  
+  h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #757575;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  
+  textarea {
+    min-height: 120px;
+    font-family: Roboto, sans-serif;
+    line-height: 1.6;
+  }
+}

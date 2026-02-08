@@ -1,0 +1,27 @@
+@if (show) {
+  <div class="modal-overlay" (click)="onClose()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2 mat-dialog-title>
+        {{ 'DASHBOARD.DELETE_ACCOUNT.CONFIRM_TITLE' | translate }}
+        <button mat-icon-button class="btn-close" (click)="onClose()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </h2>
+        <mat-dialog-content>
+            <p class="warning-message">{{ 'DASHBOARD.DELETE_ACCOUNT.CONFIRM_MESSAGE' | translate }}</p>
+            <p class="warning-emphasis">
+            <mat-icon color="warn">warning</mat-icon>
+            {{ 'DASHBOARD.DELETE_ACCOUNT.CONFIRM_WARNING' | translate }}
+            </p>
+        </mat-dialog-content>
+        <mat-dialog-actions>
+            <button mat-button (click)="onClose()" [disabled]="deleting" class="btn-cancel">
+                {{ 'DASHBOARD.DELETE_ACCOUNT.CANCEL_BUTTON' | translate }}
+                </button>
+                <button mat-raised-button color="warn" (click)="onConfirm()" [disabled]="deleting" class="btn-delete-confirm">
+                {{ (deleting ? 'DASHBOARD.DELETE_ACCOUNT.DELETING' : 'DASHBOARD.DELETE_ACCOUNT.CONFIRM_BUTTON') | translate }}
+            </button>
+        </mat-dialog-actions>
+    </div>
+  </div>
+}

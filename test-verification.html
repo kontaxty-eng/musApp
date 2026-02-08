@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Verification Test</title>
+</head>
+<body>
+    <h1>Email Verification Debug Test</h1>
+    <div id="status">Testing...</div>
+    <div id="result"></div>
+    
+    <script>
+        const token = '4c826c04-4eda-4fee-8309-f2606ba5117c';
+        const statusDiv = document.getElementById('status');
+        const resultDiv = document.getElementById('result');
+        
+        statusDiv.innerHTML = 'Making request to backend...';
+        
+        fetch(`http://localhost:3000/auth/verify-email?token=${token}`)
+            .then(response => {
+                statusDiv.innerHTML = `Response status: ${response.status}`;
+                return response.json();
+            })
+            .then(data => {
+                resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                statusDiv.innerHTML += '<br>SUCCESS!';
+            })
+            .catch(error => {
+                resultDiv.innerHTML = `<pre style="color: red;">Error: ${error.message}</pre>`;
+                statusDiv.innerHTML += '<br>FAILED!';
+                console.error('Detailed error:', error);
+            });
+    </script>
+</body>
+</html>

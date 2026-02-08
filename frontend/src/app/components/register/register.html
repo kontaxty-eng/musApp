@@ -1,0 +1,118 @@
+<div class="register-container">
+  <div class="register-card">
+    <h2>{{ 'AUTH.REGISTER.TITLE' | translate }}</h2>
+    <p class="subtitle">{{ 'AUTH.REGISTER.SUBTITLE' | translate }}</p>
+
+    @if (successMessage) {
+      <div class="alert alert-success">
+        {{ successMessage }}
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="alert alert-error">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      <div class="form-group">
+        <label for="name">{{ 'AUTH.REGISTER.NAME' | translate }}</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          [placeholder]="'AUTH.REGISTER.NAME_PLACEHOLDER' | translate"
+          [class.error]="name?.invalid && name?.touched"
+        />
+        @if (name?.invalid && name?.touched) {
+          <div class="error-message">
+            @if (name?.errors?.['required']) {
+              <span>{{ 'AUTH.REGISTER.ERRORS.NAME_REQUIRED' | translate }}</span>
+            }
+            @if (name?.errors?.['minlength']) {
+              <span>{{ 'AUTH.REGISTER.ERRORS.NAME_MIN_LENGTH' | translate }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">{{ 'AUTH.REGISTER.EMAIL' | translate }}</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          [placeholder]="'AUTH.REGISTER.EMAIL_PLACEHOLDER' | translate"
+          [class.error]="email?.invalid && email?.touched"
+        />
+        @if (email?.invalid && email?.touched) {
+          <div class="error-message">
+            @if (email?.errors?.['required']) {
+              <span>{{ 'AUTH.REGISTER.ERRORS.EMAIL_REQUIRED' | translate }}</span>
+            }
+            @if (email?.errors?.['email']) {
+              <span>{{ 'AUTH.REGISTER.ERRORS.EMAIL_INVALID' | translate }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">{{ 'AUTH.REGISTER.PASSWORD' | translate }}</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          [placeholder]="'AUTH.REGISTER.PASSWORD_PLACEHOLDER' | translate"
+          [class.error]="password?.invalid && password?.touched"
+        />
+        @if (password?.invalid && password?.touched) {
+          <div class="error-message">
+            @if (password?.errors?.['required']) {
+              <span>{{ 'AUTH.REGISTER.ERRORS.PASSWORD_REQUIRED' | translate }}</span>
+            }
+            @if (password?.errors?.['minlength']) {
+              <span>{{ 'AUTH.REGISTER.ERRORS.PASSWORD_MIN_LENGTH' | translate }}</span>
+            }
+            @if (password?.errors?.['pattern']) {
+              <span>{{ 'AUTH.REGISTER.ERRORS.PASSWORD_PATTERN' | translate }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">{{ 'AUTH.REGISTER.CONFIRM_PASSWORD' | translate }}</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          formControlName="confirmPassword"
+          [placeholder]="'AUTH.REGISTER.CONFIRM_PASSWORD_PLACEHOLDER' | translate"
+          [class.error]="confirmPassword?.invalid && confirmPassword?.touched || registerForm.errors?.['mismatch'] && confirmPassword?.touched"
+        />
+        @if (registerForm.errors?.['mismatch'] && confirmPassword?.touched) {
+          <div class="error-message">
+            <span>{{ 'AUTH.REGISTER.ERRORS.PASSWORD_MISMATCH' | translate }}</span>
+          </div>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="loading || registerForm.invalid"
+      >
+        @if (!loading) {
+          <span>{{ 'AUTH.REGISTER.SUBMIT' | translate }}</span>
+        } @else {
+          <span>{{ 'AUTH.REGISTER.SUBMITTING' | translate }}</span>
+        }
+      </button>
+    </form>
+
+    <p class="login-link">
+      {{ 'AUTH.REGISTER.HAVE_ACCOUNT' | translate }} <a routerLink="/login">{{ 'AUTH.REGISTER.SIGN_IN' | translate }}</a>
+    </p>
+  </div>
+</div>

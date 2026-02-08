@@ -1,0 +1,62 @@
+// Language management modal - Material Design styles
+// Language management modal - Material Design styles
+.language-modal {
+  mat-dialog-content {
+    min-height: 400px;
+  }
+}
+
+.languages-list {
+  margin-bottom: 24px;
+  
+  h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: rgba(0, 0, 0, 0.87);
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+.no-languages {
+  padding: 24px 16px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+mat-list {
+  padding: 0 !important;
+  
+  mat-list-item {
+    height: auto !important;
+    padding: 12px 0;
+    
+    .language-code {
+      color: rgba(0, 0, 0, 0.54);
+      font-size: 13px;
+      margin-left: 8px;
+      font-family: 'Courier New', monospace;
+      background: #f5f7fa;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    
+    .language-actions {
+      display: flex;
+      gap: 8px;
+    }
+  }
+}
+
+.language-crud-form {
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  
+  h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: rgba(0, 0, 0, 0.87);
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
